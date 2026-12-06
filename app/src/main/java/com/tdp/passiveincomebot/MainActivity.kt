@@ -17,6 +17,7 @@ import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
+import android.net.Uri
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Date
@@ -57,6 +58,14 @@ class MainActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         ).apply { bottomMargin = dp(bottom) })
+    }
+
+    private fun openPlatform(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+            AlertDialog.Builder(this).setMessage("Browser tidak tersedia. Buka alamat resmi melalui browser.").setPositiveButton("OK", null).show()
+        }
     }
 
     private fun entries(): JSONArray = try {
@@ -119,7 +128,7 @@ class MainActivity : Activity() {
         setContentView(scroll)
 
         addLine(content, text("PASSIVE INCOME BOT", 23f, true), 2)
-        addLine(content, text("V2 • Nubia Android • Wi-Fi-first monitor", 14f))
+        addLine(content, text("V2.1 • Nubia Android • Wi-Fi-first monitor", 14f))
         addLine(content, text("Status perangkat", 18f, true), 4)
         addLine(content, text(networkStatus(), 15f, true), 2)
         addLine(content, text(batteryStatus(), 14f), 2)
@@ -135,10 +144,27 @@ class MainActivity : Activity() {
 
         addLine(content, button("Catat reward yang sudah benar-benar diterima") { showAddRewardDialog() })
         addLine(content, button("Perbarui status perangkat") { render() })
-        addLine(content, text("Sumber penghasilan", 18f, true), 4)
+
+        addLine(content, text("Pusat peluang penghasilan", 18f, true), 4)
         addLine(content, text(
-            "Belum ada platform yang terhubung. Hubungkan hanya melalui aplikasi atau API resmi platform. " +
-            "V2 saat ini memantau jenis koneksi dan membuat pemeriksaan berkala saat jaringan tidak terukur.",
+            "Pilih platform resmi untuk melihat peluang yang tersedia. Bot membuka situs resminya; tugas yang membutuhkan penilaian manusia tetap dikerjakan sendiri.",
+            14f
+        ))
+        addLine(content, button("Buka Toloka • microtask") { openPlatform("https://toloka.ai/tolokers/") })
+        addLine(content, button("Buka uTest • pengujian aplikasi") { openPlatform("https://www.utest.com/") })
+        addLine(content, button("Buka UserTesting • tes website/aplikasi") { openPlatform("https://www.usertesting.com/get-paid-to-test") })
+        addLine(content, button("Buka Honeygain • berbagi bandwidth") {
+            AlertDialog.Builder(this)
+                .setTitle("Perhatian sebelum mengaktifkan")
+                .setMessage("Berbagi bandwidth dapat memakai alamat IP dan koneksi internet kamu. Pastikan ketentuan ISP mengizinkan, pahami kebijakan privasi dan risiko jaringan, serta hitung biaya. Tidak ada jaminan pendapatan.")
+                .setNegativeButton("Batal", null)
+                .setPositiveButton("Lihat situs resmi") { _, _ -> openPlatform("https://www.honeygain.com/") }
+                .show()
+        })
+
+        addLine(content, text("Status integrasi", 18f, true), 4)
+        addLine(content, text(
+            "Belum ada akun platform yang terhubung ke bot. Tombol di atas hanya membuka situs resmi; aplikasi tidak mengambil alih login, mengerjakan tes, membuat trafik, atau mengklaim reward otomatis.",
             14f
         ))
         addLine(content, text("Riwayat reward", 18f, true), 4)
@@ -157,12 +183,10 @@ class MainActivity : Activity() {
 
         addLine(content, text("Catatan keamanan dan operasi", 17f, true), 2)
         addLine(content, text(
-            "Aplikasi ini belum menghasilkan uang otomatis dan belum mengendalikan aplikasi pihak ketiga. " +
-            "Pemeriksaan berkala memakai WorkManager dan dapat ditunda Android saat mode hemat daya/Doze. " +
-            "Jangan masukkan password, OTP, PIN bank, private key, atau seed phrase. Jangan gunakan deposit.",
+            "Pemeriksaan berkala memakai WorkManager dan dapat ditunda Android saat mode hemat daya/Doze. Jangan masukkan password, OTP, PIN bank, private key, atau seed phrase. Jangan gunakan platform yang meminta deposit.",
             13f
         ))
-        addLine(content, text("Versi 2.0.0 • Reward tersimpan lokal di perangkat", 12f))
+        addLine(content, text("Versi 2.1.0 • Reward tersimpan lokal di perangkat", 12f))
     }
 
     private fun showAddRewardDialog() {
