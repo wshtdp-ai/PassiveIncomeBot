@@ -30,14 +30,14 @@ def add_reward():
         writer = csv.DictWriter(handle, fieldnames=["date", "platform", "amount_usd"])
         if not exists:
             writer.writeheader()
-        writer.writerow({"date": date.today().isoformat(), "platform": source, "amount_usd": f"\${amount:.2f}"})
+        writer.writerow({"date": date.today().isoformat(), "platform": source, "amount_usd": f"${amount:.2f}"})
     print("Reward tersimpan.")
 
 def summary():
     today = date.today().isoformat()
     total = sum(float(row["amount_usd"]) for row in read_rows() if row["date"] == today)
-    print(f"Reward terverifikasi hari ini: \${total:.2f}")
-    print(f"Target: \${TARGET_MIN:.2f}-\${TARGET_MAX:.2f} (bukan jaminan pendapatan)")
+    print(f"Reward terverifikasi hari ini: ${total:.2f}")
+    print(f"Target: ${TARGET_MIN:.2f}-${TARGET_MAX:.2f} (bukan jaminan pendapatan)")
     print("Catat hanya reward yang benar-benar sudah dikreditkan.")
 
 def main():
